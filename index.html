@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#046A38">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="RotaCerta">
+<title>RotaCerta — Gestão de Transportes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23046A38'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%9A%9B%3C/text%3E%3C/svg%3E">
+<style>
+:root{--green:#046A38;--green2:#035c30;--red:#DA291C;--bg:#F5F5F5;--card:#fff;--line:#E2E2E2;--muted:#666666;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#000}
+header{background:var(--green);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header .logo{width:44px;height:44px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+header h1{font-size:20px;margin:0;line-height:1.1}header small{opacity:.9}
+header .sp{flex:1}header button{background:#fff;color:var(--green2);border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:16px 14px 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:#F2F2F2;border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{font-size:20px;display:block}.kpi span{color:var(--muted);font-size:13px}
+.neg{color:var(--red)}.pos{color:var(--green)}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #CCCCCC;border-radius:9px;font-size:16px;background:#fff;color:#000}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+.btn.sec{background:#fff;color:var(--green2);border:1px solid var(--green)}
+.btn.small{width:auto;padding:7px 10px;font-size:13px;margin:0}
+.btn.danger{background:#fff;color:var(--red);border:1px solid var(--red)}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;overflow-x:auto;z-index:5}
+nav.tabs button{flex:1;min-width:78px;background:none;border:0;padding:10px 4px;font-size:12px;cursor:pointer;color:#333}
+nav.tabs button.on{color:var(--green);font-weight:800;border-top:3px solid var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;background:#F2F2F2;font-size:12px;font-weight:700}
+.badge.warn{background:#fff3d6;color:var(--amber)}.badge.bad{background:#fde8e6;color:var(--red)}
+.notice{background:#fff8e1;border:1px solid #f0d48a;border-radius:12px;padding:14px;margin-bottom:14px}
+.err{background:#fde8e6;border:1px solid #f3b3ad;border-radius:12px;padding:12px;margin:10px 0;display:none}
+.ok{background:#EEEEEE;border:1px solid #CCCCCC;border-radius:12px;padding:12px;margin:10px 0;display:none}
+h2{margin:4px 0 12px;font-size:19px}h3{margin:16px 0 8px}
+.muted{color:var(--muted);font-size:13px}.right{text-align:right}
+.bar{height:10px;background:#EEEEEE;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.catline{display:grid;grid-template-columns:130px 1fr 90px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+@media print{header,nav.tabs,.noprint{display:none!important}body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">
+    <svg width="34" height="34" viewBox="0 0 64 64"><rect x="2" y="18" width="34" height="24" rx="3" fill="#046A38"/><path d="M36 26h12l10 10v6H36z" fill="#DA291C"/><rect x="40" y="29" width="8" height="7" fill="#fff"/><circle cx="14" cy="46" r="6" fill="#000"/><circle cx="14" cy="46" r="2.5" fill="#fff"/><circle cx="48" cy="46" r="6" fill="#000"/><circle cx="48" cy="46" r="2.5" fill="#fff"/></svg>
+  </div>
+  <div><h1>RotaCerta</h1><small id="who">Gestão de transportes</small></div>
+  <div class="sp"></div>
+  <button id="logout" style="display:none">Sair</button>
+</header>
+<main>
+  <div id="setup" class="notice" style="display:none">
+    <strong>⚙️ Falta ligar a base de dados.</strong>
+    <p>Este app ainda não está ligado ao Supabase. Segue o <b>GUIA-INSTALACAO.md</b>: cria o projeto gratuito, corre o ficheiro <b>supabase-setup.sql</b> e cola o URL e a chave <i>anon</i> no início do código deste ficheiro (onde diz <code>COLOCAR_AQUI</code>).</p>
+  </div>
+  <section id="loginView" class="card" style="display:none">
+    <h2>Entrar</h2>
+    <p class="muted">Administrador e motoristas entram com o email e a palavra-passe criados no Supabase.</p>
+    <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="nome@empresa.pt">
+    <label>Palavra-passe</label><input id="password" type="password" autocomplete="current-password">
+    <div id="loginErr" class="err"></div>
+    <button class="btn" id="loginBtn">Entrar 🚛</button>
+  </section>
+  <section id="appView" style="display:none">
+    <div class="card noprint"><label style="margin-top:0">Mês</label><input id="month" type="month"></div>
+    <div id="msg" class="ok"></div>
+    <div id="view"></div>
+  </section>
+</main>
+<nav class="tabs" id="tabs" style="display:none"></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — COLAR AQUI os dados do Supabase
+   (Supabase → Settings → API → Project URL e anon public key)
+   ============================================================ */
+const SUPABASE_URL = "https://zrsunwclvemlndlttunl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_mPWLwfVFNWPPhkUm6PH9AQ_rwOqRPtH";
+/* ============================================================ */
+const CATS = ["Gasóleo","Portagens","Prestação do camião","Salários","Segurança Social","Finanças","Manutenção","Despesas extras"];
+const $ = id => document.getElementById(id);
+const eur = v => (Number(v)||0).toLocaleString("pt-PT",{style:"currency",currency:"EUR"});
+const num = v => (Number(v)||0).toLocaleString("pt-PT",{maximumFractionDigits:2});
+const today = () => new Date().toISOString().slice(0,10);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sb=null,user=null,profile=null,tab="painel";
+let D={vehicles:[],employees:[],expenses:[],revenues:[],trips:[],fixed_costs:[],fixed_payments:[],due_items:[]};
+function configured(){return SUPABASE_URL!=="COLOCAR_AQUI"&&SUPABASE_ANON_KEY!=="COLOCAR_AQUI";}
+function monthVal(){return $("month").value||today().slice(0,7);}
+function inMonth(d){return (d||"").slice(0,7)===monthVal();}
+function showMsg(t){const m=$("msg");m.textContent=t;m.style.display="block";setTimeout(()=>m.style.display="none",3500);}
+function vehName(id){const v=D.vehicles.find(x=>x.id===id);return v?esc(v.name+(v.plate?" · "+v.plate:"")):"—";}
+function vehOptions(sel){return `<option value="">— viatura —</option>`+D.vehicles.map(v=>`<option value="${v.id}" ${v.id===sel?"selected":""}>${esc(v.name)}${v.plate?" · "+esc(v.plate):""}</option>`).join("");}
+async function init(){
+  $("month").value=today().slice(0,7);
+  $("month").addEventListener("change",render);
+  if(!configured()){$("setup").style.display="block";$("loginView").style.display="block";
+    $("loginBtn").onclick=()=>{const e=$("loginErr");e.textContent="Primeiro é preciso ligar o Supabase (ver aviso acima).";e.style.display="block";};return;}
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  $("loginBtn").onclick=login;
+  $("logout").onclick=async()=>{await sb.auth.signOut();location.reload();};
+  const {data}=await sb.auth.getSession();
+  if(data.session)await enter(data.session.user);else $("loginView").style.display="block";
+}
+async function login(){
+  const e=$("loginErr");e.style.display="none";
+  const {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error){e.textContent="Não foi possível entrar: "+error.message;e.style.display="block";return;}
+  await enter(data.user);
+}
+async function enter(u){
+  user=u;
+  let {data}=await sb.from("profiles").select("*").eq("id",u.id).single();
+  if(!data){await sb.from("profiles").insert({id:u.id,email:u.email,role:"motorista"});
+    ({data}=await sb.from("profiles").select("*").eq("id",u.id).single());}
+  profile=data||{email:u.email,role:"motorista"};
+  $("loginView").style.display="none";$("appView").style.display="block";$("logout").style.display="block";
+  $("who").textContent=(profile.name||profile.email)+" · "+(profile.role==="admin"?"Administrador":"Motorista");
+  tab=profile.role==="admin"?"painel":"nova-viagem";
+  buildTabs();await loadAll();
+}
+function buildTabs(){
+  const admin=[["painel","📊 Painel"],["despesas","🧾 Despesas"],["receitas","💶 Receitas"],["viagens","🛣️ Viagens"],["viaturas","🚛 Viaturas"],["funcionarios","👥 Equipa"],["fixos","📌 Fixos"],["vencimentos","⏰ Vencim."],["exportar","📤 Exportar"]];
+  const driver=[["nova-viagem","🛣️ Viagem"],["gasoleo","⛽ Gasóleo"],["minhas","📋 As minhas"]];
+  const list=profile.role==="admin"?admin:driver;
+  $("tabs").innerHTML=list.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?"on":""}">${l}</button>`).join("");
+  $("tabs").style.display="flex";
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;buildTabs();render();});
+}
+async function loadAll(){
+  for(const t of Object.keys(D)){
+    const {data,error}=await sb.from(t).select("*").order("created_at",{ascending:false});
+    D[t]=error?[]:(data||[]);
+  }
+  render();
+}
+async function insert(table,row,ok){
+  const {error}=await sb.from(table).insert(row);
+  if(error){alert("Erro ao guardar: "+error.message);return false;}
+  showMsg(ok||"Guardado ✓");await loadAll();return true;
+}
+async function del(table,id){
+  if(!confirm("Apagar este registo?"))return;
+  const {error}=await sb.from(table).delete().eq("id",id);
+  if(error){alert("Erro: "+error.message);return;}
+  await loadAll();
+}
+window.del=del;
+function sum(a,f){return a.reduce((s,x)=>s+(Number(f(x))||0),0);}
+function monthData(){
+  const exp=D.expenses.filter(x=>inMonth(x.date));
+  const rev=D.revenues.filter(x=>inMonth(x.date));
+  const trips=D.trips.filter(x=>inMonth(x.date));
+  const despesas=sum(exp,x=>x.amount), receitas=sum(rev,x=>x.amount), km=sum(trips,x=>x.km);
+  return {exp,rev,trips,despesas,receitas,km,lucro:receitas-despesas,
+    custoKm:km?despesas/km:0,receitaKm:km?receitas/km:0,
+    porReceber:sum(rev.filter(x=>x.status!=="recebido"),x=>x.amount)};
+}
+function dueSoon(){
+  const lim=new Date();lim.setDate(lim.getDate()+30);
+  return D.due_items.filter(x=>!x.paid&&new Date(x.due_date)<=lim)
+    .sort((a,b)=>a.due_date.localeCompare(b.due_date));
+}
+function render(){
+  if(!profile)return;
+  const v=$("view");
+  if(profile.role!=="admin"){
+    if(tab==="gasoleo")return renderFuel(v);
+    if(tab==="minhas")return renderMyTrips(v);
+    return renderTripForm(v,false);
+  }
+  ({painel:renderPainel,despesas:renderDespesas,receitas:renderReceitas,viagens:v2=>renderTripForm(v2,true),
+    viaturas:renderViaturas,funcionarios:renderFuncionarios,fixos:renderFixos,
+    vencimentos:renderVencimentos,exportar:renderExportar}[tab]||renderPainel)(v);
+}
+function renderPainel(v){
+  const m=monthData();
+  const byCat=CATS.map(c=>[c,sum(m.exp.filter(x=>x.category===c),x=>x.amount)]).filter(x=>x[1]>0);
+  const max=Math.max(1,...byCat.map(x=>x[1]));
+  const due=dueSoon();
+  v.innerHTML=`<div class="card"><h2>Painel — ${monthVal()}</h2>
+    <div class="grid">
+      <div class="kpi"><span>Receitas</span><b class="pos">${eur(m.receitas)}</b><span>por receber: ${eur(m.porReceber)}</span></div>
+      <div class="kpi"><span>Despesas</span><b>${eur(m.despesas)}</b></div>
+      <div class="kpi"><span>Lucro do mês</span><b class="${m.lucro<0?"neg":"pos"}">${eur(m.lucro)}</b></div>
+      <div class="kpi"><span>Quilómetros</span><b>${num(m.km)} km</b><span>${m.trips.length} viagens</span></div>
+      <div class="kpi"><span>Custo por km</span><b>${eur(m.custoKm)}</b></div>
+      <div class="kpi"><span>Receita por km</span><b>${eur(m.receitaKm)}</b></div>
+    </div>
+    <h3>Despesas por categoria</h3>
+    ${byCat.length?byCat.map(([c,val])=>`<div class="catline"><span>${esc(c)}</span><div class="bar"><i style="width:${Math.round(val/max*100)}%"></i></div><span class="right">${eur(val)}</span></div>`).join(""):'<p class="muted">Sem despesas neste mês.</p>'}
+  </div>
+  <div class="card"><h2>⏰ Vencimentos (30 dias)</h2>
+    ${due.length?`<table><tr><th>Data</th><th>O quê</th><th class="right">Valor</th><th></th></tr>${due.map(x=>{
+      const late=x.due_date<today();
+      return `<tr><td>${esc(x.due_date)}</td><td>${esc(x.name)} <span class="badge ${late?"bad":"warn"}">${late?"atrasado":"a vencer"}</span></td><td class="right">${eur(x.amount)}</td><td><button class="btn small sec" onclick="markDuePaid('${x.id}')">Pago</button></td></tr>`;}).join("")}</table>`
+    :'<p class="muted">Nada a vencer nos próximos 30 dias. 🎉</p>'}
+  </div>`;
+}
+window.markDuePaid=async id=>{
+  const {error}=await sb.from("due_items").update({paid:true}).eq("id",id);
+  if(error)alert(error.message);else{showMsg("Marcado como pago ✓");await loadAll();}
+};
+function expenseFormHTML(admin){
+  return `<div class="card"><h2>Registar despesa</h2>
+  <div class="row"><div><label>Data</label><input id="e_date" type="date" value="${today()}"></div>
+  <div><label>Categoria</label><select id="e_cat">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></div></div>
+  <label>Descrição</label><input id="e_desc" placeholder="Ex.: portagem A1, pneu, seguro…">
+  <div class="row"><div><label>Valor (€)</label><input id="e_amount" type="number" step="0.01" min="0" inputmode="decimal"></div>
+  <div><label>Viatura</label><select id="e_veh">${vehOptions()}</select></div></div>
+  <div class="row"><div><label>Litros (gasóleo)</label><input id="e_liters" type="number" step="0.01" min="0" inputmode="decimal"></div>
+  <div><label>Preço/litro (€)</label><input id="e_price" type="number" step="0.001" min="0" inputmode="decimal"></div></div>
+  <label>Km do conta-quilómetros (gasóleo/manutenção)</label><input id="e_odo" type="number" step="1" min="0" inputmode="numeric">
+  <p class="muted">No gasóleo, se preencheres litros e preço/litro, o valor é calculado sozinho.</p>
+  <button class="btn" id="e_save">Guardar despesa</button></div>`;
+}
+function bindExpenseForm(){
+  const calc=()=>{const l=parseFloat($("e_liters").value),p=parseFloat($("e_price").value);
+    if(l>0&&p>0)$("e_amount").value=(l*p).toFixed(2);};
+  $("e_liters").oninput=calc;$("e_price").oninput=calc;
+  $("e_save").onclick=async()=>{
+    const amount=parseFloat($("e_amount").value);
+    if(!(amount>0)){alert("Indica o valor da despesa.");return;}
+    await insert("expenses",{date:$("e_date").value,category:$("e_cat").value,description:$("e_desc").value.trim(),
+      amount,vehicle_id:$("e_veh").value||null,
+      liters:parseFloat($("e_liters").value)||null,price_per_liter:parseFloat($("e_price").value)||null,
+      odometer_km:parseInt($("e_odo").value)||null,created_by:user.id},"Despesa guardada ✓");
+  };
+}
+function renderDespesas(v){
+  const m=monthData();
+  v.innerHTML=expenseFormHTML(true)+`<div class="card"><h2>Despesas — ${monthVal()} (${eur(m.despesas)})</h2>
+  ${m.exp.length?`<table><tr><th>Data</th><th>Categoria / descrição</th><th>Viatura</th><th class="right">Valor</th><th></th></tr>
+  ${m.exp.map(x=>`<tr><td>${esc(x.date)}</td><td><span class="badge">${esc(x.category)}</span> ${esc(x.description||"")}${x.liters?`<br><span class="muted">${num(x.liters)} L × ${num(x.price_per_liter)} €${x.odometer_km?" · "+num(x.odometer_km)+" km":""}</span>`:""}${x.category==="Manutenção"&&x.odometer_km?`<br><span class="muted">${num(x.odometer_km)} km</span>`:""}</td><td>${vehName(x.vehicle_id)}</td><td class="right">${eur(x.amount)}</td><td><button class="btn small danger" onclick="del('expenses','${x.id}')">Apagar</button></td></tr>`).join("")}</table>`
+  :'<p class="muted">Sem despesas neste mês.</p>'}</div>`;
+  bindExpenseForm();
+}
+function renderReceitas(v){
+  const m=monthData();
+  v.innerHTML=`<div class="card"><h2>Registar receita</h2>
+  <div class="row"><div><label>Data</label><input id="r_date" type="date" value="${today()}"></div>
+  <div><label>Estado</label><select id="r_status"><option value="recebido">Recebido</option><option value="por_receber">Por receber</option></select></div></div>
+  <label>Cliente</label><input id="r_client" placeholder="Nome do cliente">
+  <label>Descrição</label><input id="r_desc" placeholder="Ex.: viagem Lisboa–Porto, fatura 123…">
+  <label>Valor (€)</label><input id="r_amount" type="number" step="0.01" min="0" inputmode="decimal">
+  <button class="btn" id="r_save">Guardar receita</button></div>
+  <div class="card"><h2>Receitas — ${monthVal()} (${eur(m.receitas)})</h2>
+  ${m.rev.length?`<table><tr><th>Data</th><th>Cliente</th><th>Estado</th><th class="right">Valor</th><th></th></tr>
+  ${m.rev.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.client||"")}<br><span class="muted">${esc(x.description||"")}</span></td>
+  <td><span class="badge ${x.status==="recebido"?"":"warn"}">${x.status==="recebido"?"recebido":"por receber"}</span>
+  ${x.status!=="recebido"?`<br><button class="btn small sec" onclick="markRevPaid('${x.id}')">Recebi</button>`:""}</td>
+  <td class="right">${eur(x.amount)}</td><td><button class="btn small danger" onclick="del('revenues','${x.id}')">Apagar</button></td></tr>`).join("")}</table>`
+  :'<p class="muted">Sem receitas neste mês.</p>'}</div>`;
+  $("r_save").onclick=async()=>{
+    const amount=parseFloat($("r_amount").value);
+    if(!(amount>0)){alert("Indica o valor.");return;}
+    await insert("revenues",{date:$("r_date").value,client:$("r_client").value.trim(),description:$("r_desc").value.trim(),amount,status:$("r_status").value,created_by:user.id},"Receita guardada ✓");
+  };
+}
+window.markRevPaid=async id=>{
+  const {error}=await sb.from("revenues").update({status:"recebido"}).eq("id",id);
+  if(error)alert(error.message);else{showMsg("Receita recebida ✓");await loadAll();}
+};
+function renderTripForm(v,admin){
+  const trips=admin?monthData().trips:D.trips.filter(x=>inMonth(x.date));
+  v.innerHTML=`<div class="card"><h2>Registar viagem 🛣️</h2>
+  <div class="row"><div><label>Data</label><input id="t_date" type="date" value="${today()}"></div>
+  <div><label>Viatura</label><select id="t_veh">${vehOptions()}</select></div></div>
+  <label>Cliente</label><input id="t_client" placeholder="Nome do cliente">
+  <div class="row"><div><label>Origem</label><input id="t_origin" placeholder="Ex.: Lisboa"></div>
+  <div><label>Destino</label><input id="t_dest" placeholder="Ex.: Porto"></div></div>
+  <div class="row"><div><label>Quilómetros</label><input id="t_km" type="number" step="1" min="0" inputmode="numeric"></div>
+  ${admin?'<div><label>Valor cobrado (€)</label><input id="t_amount" type="number" step="0.01" min="0" inputmode="decimal"></div>':""}</div>
+  <button class="btn" id="t_save">Guardar viagem</button></div>
+  ${admin?`<div class="card"><h2>Viagens — ${monthVal()}</h2>${tripTable(trips,true)}</div>`:""}`;
+  $("t_save").onclick=async()=>{
+    const km=parseFloat($("t_km").value);
+    if(!(km>0)){alert("Indica os quilómetros da viagem.");return;}
+    await insert("trips",{date:$("t_date").value,client:$("t_client").value.trim(),origin:$("t_origin").value.trim(),
+      destination:$("t_dest").value.trim(),km,vehicle_id:$("t_veh").value||null,
+      amount:admin?(parseFloat($("t_amount").value)||null):null,
+      driver_id:user.id,driver_name:profile.name||profile.email,created_by:user.id},"Viagem registada ✓ Boa viagem!");
+  };
+}
+function tripTable(trips,admin){
+  if(!trips.length)return '<p class="muted">Sem viagens neste mês.</p>';
+  return `<table><tr><th>Data</th><th>Viagem</th><th class="right">Km</th>${admin?'<th class="right">Valor</th>':""}<th></th></tr>
+  ${trips.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.origin||"")} → ${esc(x.destination||"")}<br><span class="muted">${esc(x.client||"")} · ${vehName(x.vehicle_id)}${x.driver_name?" · "+esc(x.driver_name):""}</span></td>
+  <td class="right">${num(x.km)}</td>${admin?`<td class="right">${x.amount?eur(x.amount):"—"}</td>`:""}
+  <td><button class="btn small danger" onclick="del('trips','${x.id}')">Apagar</button></td></tr>`).join("")}</table>
+  <p><b>Total: ${num(sum(trips,x=>x.km))} km</b></p>`;
+}
+function renderMyTrips(v){
+  const trips=D.trips.filter(x=>inMonth(x.date));
+  v.innerHTML=`<div class="card"><h2>As minhas viagens — ${monthVal()}</h2>${tripTable(trips,false)}</div>`;
+}
+function renderFuel(v){
+  v.innerHTML=`<div class="card"><h2>Registar gasóleo ⛽</h2>
+  <div class="row"><div><label>Data</label><input id="f_date" type="date" value="${today()}"></div>
+  <div><label>Viatura</label><select id="f_veh">${vehOptions()}</select></div></div>
+  <div class="row"><div><label>Litros</label><input id="f_liters" type="number" step="0.01" min="0" inputmode="decimal"></div>
+  <div><label>Preço/litro (€)</label><input id="f_price" type="number" step="0.001" min="0" inputmode="decimal"></div></div>
+  <label>Total (€)</label><input id="f_amount" type="number" step="0.01" min="0" inputmode="decimal">
+  <label>Km do conta-quilómetros</label><input id="f_odo" type="number" step="1" min="0" inputmode="numeric">
+  <p class="muted">O total é calculado dos litros × preço; podes corrigir se o talão disser outro valor.</p>
+  <button class="btn" id="f_save">Guardar abastecimento</button></div>`;
+  const calc=()=>{const l=parseFloat($("f_liters").value),p=parseFloat($("f_price").value);
+    if(l>0&&p>0)$("f_amount").value=(l*p).toFixed(2);};
+  $("f_liters").oninput=calc;$("f_price").oninput=calc;
+  $("f_save").onclick=async()=>{
+    const amount=parseFloat($("f_amount").value);
+    if(!(amount>0)){alert("Indica litros e preço, ou o total.");return;}
+    await insert("expenses",{date:$("f_date").value,category:"Gasóleo",description:"Abastecimento — "+(profile.name||profile.email),
+      amount,vehicle_id:$("f_veh").value||null,liters:parseFloat($("f_liters").value)||null,
+      price_per_liter:parseFloat($("f_price").value)||null,odometer_km:parseInt($("f_odo").value)||null,
+      created_by:user.id},"Gasóleo registado ✓");
+  };
+}
+function consumption(vehId){
+  const fills=D.expenses.filter(x=>x.vehicle_id===vehId&&x.category==="Gasóleo"&&x.liters&&x.odometer_km)
+    .sort((a,b)=>a.odometer_km-b.odometer_km);
+  if(fills.length<2)return null;
+  const km=fills[fills.length-1].odometer_km-fills[0].odometer_km;
+  const liters=sum(fills.slice(1),x=>x.liters);
+  return km>0?(liters/km*100):null;
+}
+function renderViaturas(v){
+  const m=monthData();
+  v.innerHTML=`<div class="card"><h2>Adicionar viatura 🚛</h2>
+  <div class="row"><div><label>Nome</label><input id="v_name" placeholder="Ex.: Camião 1"></div>
+  <div><label>Matrícula</label><input id="v_plate" placeholder="AA-00-AA"></div></div>
+  <button class="btn" id="v_save">Guardar viatura</button></div>
+  <div class="card"><h2>Viaturas — ${monthVal()}</h2>
+  ${D.vehicles.length?`<table><tr><th>Viatura</th><th class="right">Despesas mês</th><th class="right">Gasóleo mês</th><th class="right">Consumo</th><th></th></tr>
+  ${D.vehicles.map(x=>{const c=consumption(x.id);return `<tr><td><b>${esc(x.name)}</b><br><span class="muted">${esc(x.plate||"")}</span></td>
+  <td class="right">${eur(sum(m.exp.filter(e=>e.vehicle_id===x.id),e=>e.amount))}</td>
+  <td class="right">${eur(sum(m.exp.filter(e=>e.vehicle_id===x.id&&e.category==="Gasóleo"),e=>e.amount))}</td>
+  <td class="right">${c?num(c)+" L/100km":"—"}</td>
+  <td><button class="btn small danger" onclick="del('vehicles','${x.id}')">Apagar</button></td></tr>`;}).join("")}</table>`
+  :'<p class="muted">Ainda sem viaturas. Adiciona a primeira acima.</p>'}
+  <p class="muted">O consumo aparece depois de 2 abastecimentos com km do conta-quilómetros registados.</p></div>`;
+  $("v_save").onclick=async()=>{
+    if(!$("v_name").value.trim()){alert("Indica o nome da viatura.");return;}
+    await insert("vehicles",{name:$("v_name").value.trim(),plate:$("v_plate").value.trim()},"Viatura guardada ✓");
+  };
+}
+function renderFuncionarios(v){
+  const total=sum(D.employees,x=>x.salary);
+  v.innerHTML=`<div class="card"><h2>Adicionar funcionário 👥</h2>
+  <div class="row"><div><label>Nome</label><input id="emp_name"></div>
+  <div><label>Salário mensal (€)</label><input id="emp_salary" type="number" step="0.01" min="0" inputmode="decimal"></div></div>
+  <button class="btn" id="emp_save">Guardar funcionário</button></div>
+  <div class="card"><h2>Equipa — salários ${eur(total)}/mês</h2>
+  ${D.employees.length?`<table><tr><th>Nome</th><th class="right">Salário</th><th></th></tr>
+  ${D.employees.map(x=>`<tr><td>${esc(x.name)}</td><td class="right">${eur(x.salary)}</td>
+  <td><button class="btn small danger" onclick="del('employees','${x.id}')">Apagar</button></td></tr>`).join("")}</table>`
+  :'<p class="muted">Ainda sem funcionários registados.</p>'}
+  <p class="muted">Dica: cria um custo fixo “Salários” com este total, para marcares pago todos os meses.</p></div>`;
+  $("emp_save").onclick=async()=>{
+    if(!$("emp_name").value.trim()){alert("Indica o nome.");return;}
+    await insert("employees",{name:$("emp_name").value.trim(),salary:parseFloat($("emp_salary").value)||0},"Funcionário guardado ✓");
+  };
+}
+function renderFixos(v){
+  const paidIds=new Set(D.fixed_payments.filter(x=>x.month===monthVal()).map(x=>x.fixed_cost_id));
+  v.innerHTML=`<div class="card"><h2>Novo custo fixo mensal 📌</h2>
+  <label>Nome</label><input id="fc_name" placeholder="Ex.: Prestação do camião, Salários, Segurança Social…">
+  <div class="row"><div><label>Categoria</label><select id="fc_cat">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></div>
+  <div><label>Valor mensal (€)</label><input id="fc_amount" type="number" step="0.01" min="0" inputmode="decimal"></div></div>
+  <label>Dia do mês em que vence</label><input id="fc_day" type="number" min="1" max="31" value="1">
+  <button class="btn" id="fc_save">Guardar custo fixo</button></div>
+  <div class="card"><h2>Custos fixos — ${monthVal()}</h2>
+  ${D.fixed_costs.length?`<table><tr><th>Nome</th><th class="right">Valor</th><th>Estado</th><th></th></tr>
+  ${D.fixed_costs.map(x=>`<tr><td>${esc(x.name)}<br><span class="muted">${esc(x.category)} · dia ${x.day_of_month||1}</span></td>
+  <td class="right">${eur(x.amount)}</td>
+  <td>${paidIds.has(x.id)?'<span class="badge">pago ✓</span>':`<button class="btn small" onclick="payFixed('${x.id}')">Marcar pago</button>`}</td>
+  <td><button class="btn small danger" onclick="del('fixed_costs','${x.id}')">Apagar</button></td></tr>`).join("")}</table>`
+  :'<p class="muted">Sem custos fixos. Adiciona prestação, salários, Segurança Social…</p>'}
+  <p class="muted">Ao marcar pago, o valor entra também nas despesas do mês.</p></div>`;
+  $("fc_save").onclick=async()=>{
+    if(!$("fc_name").value.trim()){alert("Indica o nome.");return;}
+    await insert("fixed_costs",{name:$("fc_name").value.trim(),category:$("fc_cat").value,
+      amount:parseFloat($("fc_amount").value)||0,day_of_month:parseInt($("fc_day").value)||1},"Custo fixo guardado ✓");
+  };
+}
+window.payFixed=async id=>{
+  const fc=D.fixed_costs.find(x=>x.id===id);if(!fc)return;
+  const {error}=await sb.from("fixed_payments").insert({fixed_cost_id:id,month:monthVal(),amount:fc.amount});
+  if(error){alert(error.message);return;}
+  await insert("expenses",{date:monthVal()+"-"+String(Math.min(fc.day_of_month||1,28)).padStart(2,"0"),
+    category:fc.category,description:fc.name+" (custo fixo)",amount:fc.amount,created_by:user.id},"Marcado como pago ✓");
+};
+function renderVencimentos(v){
+  const items=[...D.due_items].sort((a,b)=>a.due_date.localeCompare(b.due_date));
+  v.innerHTML=`<div class="card"><h2>Novo vencimento ⏰</h2>
+  <label>O quê</label><input id="d_name" placeholder="Ex.: Seguro do camião, IUC, inspeção…">
+  <div class="row"><div><label>Tipo</label><select id="d_type">${["Seguro","IUC","Inspeção","Prestação","Segurança Social","Finanças","Outro"].map(t=>`<option>${t}</option>`).join("")}</select></div>
+  <div><label>Data limite</label><input id="d_date" type="date"></div></div>
+  <label>Valor (€)</label><input id="d_amount" type="number" step="0.01" min="0" inputmode="decimal">
+  <button class="btn" id="d_save">Guardar vencimento</button></div>
+  <div class="card"><h2>Vencimentos</h2>
+  ${items.length?`<table><tr><th>Data</th><th>O quê</th><th class="right">Valor</th><th>Estado</th><th></th></tr>
+  ${items.map(x=>{const late=!x.paid&&x.due_date<today();return `<tr><td>${esc(x.due_date)}</td>
+  <td>${esc(x.name)}<br><span class="muted">${esc(x.type||"")}</span></td><td class="right">${eur(x.amount)}</td>
+  <td>${x.paid?'<span class="badge">pago ✓</span>':`<span class="badge ${late?"bad":"warn"}">${late?"atrasado":"por pagar"}</span> <button class="btn small sec" onclick="markDuePaid('${x.id}')">Pago</button>`}</td>
+  <td><button class="btn small danger" onclick="del('due_items','${x.id}')">Apagar</button></td></tr>`;}).join("")}</table>`
+  :'<p class="muted">Sem vencimentos registados.</p>'}</div>`;
+  $("d_save").onclick=async()=>{
+    if(!$("d_name").value.trim()||!$("d_date").value){alert("Indica o quê e a data.");return;}
+    await insert("due_items",{name:$("d_name").value.trim(),type:$("d_type").value,due_date:$("d_date").value,
+      amount:parseFloat($("d_amount").value)||0,paid:false},"Vencimento guardado ✓");
+  };
+}
+function download(name,text){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"}));
+  a.download=name;a.click();URL.revokeObjectURL(a.href);
+}
+function csvCell(s){return '"'+String(s??"").replace(/"/g,'""')+'"';}
+function renderExportar(v){
+  const m=monthData();
+  v.innerHTML=`<div class="card noprint"><h2>Exportar — ${monthVal()} 📤</h2>
+  <p class="muted">Ficheiros CSV para abrir no Excel ou enviar ao contabilista.</p>
+  <button class="btn" id="x_money">⬇️ Receitas + despesas (CSV)</button>
+  <button class="btn sec" id="x_trips">⬇️ Viagens (CSV)</button>
+  <button class="btn sec" onclick="window.print()">🖨️ Resumo imprimível / PDF</button></div>
+  <div class="card"><h2>Resumo do mês — ${monthVal()}</h2>
+  <table>
+  <tr><td>Receitas</td><td class="right">${eur(m.receitas)}</td></tr>
+  <tr><td>Por receber</td><td class="right">${eur(m.porReceber)}</td></tr>
+  <tr><td>Despesas</td><td class="right">${eur(m.despesas)}</td></tr>
+  <tr><td><b>Lucro</b></td><td class="right"><b>${eur(m.lucro)}</b></td></tr>
+  <tr><td>Viagens / km</td><td class="right">${m.trips.length} / ${num(m.km)} km</td></tr>
+  <tr><td>Custo por km</td><td class="right">${eur(m.custoKm)}</td></tr>
+  <tr><td>Receita por km</td><td class="right">${eur(m.receitaKm)}</td></tr>
+  </table>
+  <h3>Despesas por categoria</h3>
+  <table>${CATS.map(c=>[c,sum(m.exp.filter(x=>x.category===c),x=>x.amount)]).filter(x=>x[1]>0)
+    .map(([c,val])=>`<tr><td>${esc(c)}</td><td class="right">${eur(val)}</td></tr>`).join("")||'<tr><td>Sem despesas</td><td></td></tr>'}</table>
+  </div>`;
+  $("x_money").onclick=()=>{
+    const rows=[["Tipo","Data","Categoria/Cliente","Descrição","Viatura","Valor EUR","Estado"]];
+    m.rev.forEach(x=>rows.push(["Receita",x.date,x.client||"",x.description||"","",x.amount,x.status]));
+    m.exp.forEach(x=>rows.push(["Despesa",x.date,x.category,x.description||"",vehName(x.vehicle_id).replace(/<[^>]+>/g,""),-x.amount,""]));
+    download("trajetodromo-"+monthVal()+".csv",rows.map(r=>r.map(csvCell).join(";")).join("\n"));
+  };
+  $("x_trips").onclick=()=>{
+    const rows=[["Data","Cliente","Origem","Destino","Km","Valor EUR","Viatura","Motorista"]];
+    m.trips.forEach(x=>rows.push([x.date,x.client||"",x.origin||"",x.destination||"",x.km,x.amount||"",vehName(x.vehicle_id).replace(/<[^>]+>/g,""),x.driver_name||""]));
+    download("trajetodromo-viagens-"+monthVal()+".csv",rows.map(r=>r.map(csvCell).join(";")).join("\n"));
+  };
+}
+init();
+</script>
+</body>
+</html>
